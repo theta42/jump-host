@@ -1,3 +1,12 @@
+## [3.9.2] - 2026-12-06
+
+### Changed
+- **Node.js 22 → 24.** `Dockerfile` and `docker-compose.mesh-e2e.yml` move to
+  `node:24`; `install.sh` raises its version gate from 20 to 24 and pulls
+  NodeSource `setup_24.x`; `ops/install.sh` sets `NODE_MAJOR=24`;
+  `engines.node` is now `>=24`. `DEPLOYMENT.md` and `docs/installation.md`
+  updated to match.
+
 ## [3.9.1] - 2026-09-17
 
 ### Fixed
