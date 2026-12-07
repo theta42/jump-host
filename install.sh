@@ -83,25 +83,25 @@ fi
 # that has already brought the rest of the stack up.
 node_major() { node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0; }
 
-if ! command -v node >/dev/null || (( $(node_major) < 20 )); then
+if ! command -v node >/dev/null || (( $(node_major) < 24 )); then
 	FOUND="$(command -v node >/dev/null && node -v || echo 'none')"
 	if [[ "${THETA_SKIP_NODE_INSTALL:-}" == "1" ]]; then
-		die "node >= 20.14 required (found $FOUND) and THETA_SKIP_NODE_INSTALL=1"
+		die "node >= 24 required (found $FOUND) and THETA_SKIP_NODE_INSTALL=1"
 	fi
 	if command -v apt-get >/dev/null && command -v curl >/dev/null; then
-		info "Installing Node.js 22 from NodeSource (found: $FOUND)..."
-		# Debian/Ubuntu ship Node 18, which is below the engines floor, so the
+		info "Installing Node.js 24 from NodeSource (found: $FOUND)..."
+		# Debian/Ubuntu ship an older Node than the engines floor, so the
 		# distro package is not an option here. Set THETA_SKIP_NODE_INSTALL=1 to
 		# manage the runtime yourself.
-		curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1 \
-			|| die "could not add the NodeSource repository — install node >= 20.14 yourself, then re-run"
+		curl -fsSL https://deb.nodesource.com/setup_24.x | bash - >/dev/null 2>&1 \
+			|| die "could not add the NodeSource repository — install node >= 24 yourself, then re-run"
 		DEBIAN_FRONTEND=noninteractive apt-get install -y nodejs >/dev/null \
-			|| die "installing nodejs failed — install node >= 20.14 yourself, then re-run"
+			|| die "installing nodejs failed — install node >= 24 yourself, then re-run"
 	else
-		die "node >= 20.14 required (found $FOUND). Install it, then re-run."
+		die "node >= 24 required (found $FOUND). Install it, then re-run."
 	fi
 fi
-(( $(node_major) >= 20 )) || die "node >= 20.14 required, found $(node -v)"
+(( $(node_major) >= 24 )) || die "node >= 24 required, found $(node -v)"
 
 # ── the one conflict worth checking up front ─────────────────────────────────
 # The gateway's SSH front door must not collide with the host's own sshd, or

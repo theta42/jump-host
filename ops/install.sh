@@ -20,7 +20,7 @@ export DEBIAN_FRONTEND=noninteractive
 REPO_URL="${REPO_URL:-https://github.com/theta42/jump-host.git}"
 REPO_DIR="${REPO_DIR:-/opt/theta42/jump-host}"
 BRANCH="${BRANCH:-master}"
-NODE_MAJOR=22
+NODE_MAJOR=24
 SECRETS_FILE="${SECRETS_FILE:-/etc/jump-host/secrets.js}"
 DATA_DIR="${DATA_DIR:-/var/lib/jump-host}"
 

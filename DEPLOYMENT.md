@@ -15,7 +15,7 @@ sudo ./install.sh --uninstall        # stop + remove the service (keeps config/d
 `install.sh`:
 
 - installs dependencies (Redis, iproute2, iptables, wireguard-tools, procps)
-  and Node >= 20.14 from NodeSource if missing;
+  and Node >= 24 from NodeSource if missing;
 - lays the application down at `/opt/theta-gateway`, config at
   `/etc/theta-gateway/` (`gateway.env`), and data at `/var/lib/theta-gateway/`
   (including the Redis dir that holds the WireGuard identity — see "Identity

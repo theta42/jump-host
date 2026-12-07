@@ -90,7 +90,7 @@ sudo ./install.sh --uninstall        # remove the service (keeps config + data)
 ```
 
 `install.sh` installs dependencies (Redis, iproute2, iptables, wireguard-tools)
-and Node >= 20.14, lays the app down at `/opt/theta-gateway`, writes
+and Node >= 24, lays the app down at `/opt/theta-gateway`, writes
 `/etc/theta-gateway/gateway.env` (created once, never clobbered on upgrade),
 installs a systemd drop-in so `redis-server` runs the loopback-bound
 `/etc/redis/theta-gateway.conf` (data at `/var/lib/theta-gateway/redis`), and
