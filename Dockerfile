@@ -2,7 +2,7 @@
 # proxy/sso-manager packaging (dumb-init PID 1, gitinfo stage baking the commit).
 
 ARG GIT_COMMIT=""
-FROM node:22-bookworm-slim AS gitinfo
+FROM node:24-bookworm-slim AS gitinfo
 ARG GIT_COMMIT
 WORKDIR /repo
 COPY .git ./.git
@@ -13,7 +13,7 @@ RUN if [ -n "$GIT_COMMIT" ]; then \
         && git rev-parse --short HEAD > /commit.txt; } 2>/dev/null || echo unknown > /commit.txt; \
     fi
 
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         redis-server dumb-init ca-certificates \

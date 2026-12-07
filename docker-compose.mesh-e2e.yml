@@ -47,7 +47,7 @@ services:
   # has its own directory and a gateway's site id comes from the one it talks
   # to -- that is what makes "which site am I" answerable.
   fake-directory:
-    image: node:20-alpine
+    image: node:24-alpine
     container_name: mesh_e2e_directory
     working_dir: /test
     volumes:
@@ -103,7 +103,7 @@ services:
       - SITE_SLUG=home
 
   checker:
-    image: node:20-alpine
+    image: node:24-alpine
     container_name: mesh_e2e_checker
     working_dir: /test
     volumes:
